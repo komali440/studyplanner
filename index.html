@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="AI Study Planner — intelligently distribute your study topics across available days before your exam." />
+  <title>AI Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- ====== HEADER ====== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">📚</span>
+        <h1>AI Study Planner</h1>
+      </div>
+      <button id="dark-mode-toggle" class="toggle-btn" aria-label="Toggle dark mode">
+        <span class="toggle-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ====== MAIN ====== -->
+  <main class="main-container">
+
+    <!-- Hero tagline -->
+    <section class="hero">
+      <h2>Plan Smarter, Study Better</h2>
+      <p>Enter your exam details and let our AI logic craft a balanced, day‑by‑day study schedule for you.</p>
+    </section>
+
+    <!-- Input Card -->
+    <section class="card input-card" id="input-section">
+      <h3 class="card-title">📝 Enter Your Details</h3>
+      <form id="planner-form" autocomplete="off">
+        <div class="form-group">
+          <label for="subject">Subject Name</label>
+          <input type="text" id="subject" placeholder="e.g. Mathematics" required />
+        </div>
+        <div class="form-group">
+          <label for="topics">Topics <small>(comma‑separated)</small></label>
+          <input type="text" id="topics" placeholder="e.g. Algebra, Calculus, Geometry" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="exam-date">Exam Date</label>
+            <input type="date" id="exam-date" required />
+          </div>
+          <div class="form-group">
+            <label for="hours">Study Hours / Day</label>
+            <input type="number" id="hours" min="1" max="16" placeholder="e.g. 4" required />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="generate-btn">🚀 Generate Plan</button>
+          <button type="button" class="btn btn-ai" id="ai-tips-btn" disabled title="Generate a plan first">🤖 Get AI
+            Tips</button>
+          <button type="button" class="btn btn-secondary" id="reset-btn">🔄 Reset</button>
+        </div>
+      </form>
+      <p class="error-msg" id="error-msg"></p>
+    </section>
+
+    <!-- Output Card -->
+    <section class="card output-card hidden" id="output-section">
+      <div class="output-header">
+        <h3 class="card-title" id="schedule-title">📅 Your Study Schedule</h3>
+        <span class="badge" id="subject-badge"></span>
+      </div>
+      <div class="stats-row" id="stats-row"></div>
+      <div class="table-wrapper">
+        <table id="schedule-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Date</th>
+              <th>Topics</th>
+              <th>Hours</th>
+              <th>Progress</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-label">Overall Progress: <span id="progress-pct">0%</span></div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Tips Card -->
+    <section class="card ai-card hidden" id="ai-section">
+      <div class="output-header">
+        <h3 class="card-title">🤖 AI Study Tips</h3>
+        <span class="badge ai-badge">Powered by Gemini</span>
+      </div>
+      <div id="ai-loading" class="ai-loading hidden">
+        <div class="spinner"></div>
+        <span>Generating personalized tips...</span>
+      </div>
+      <div id="ai-tips-content" class="ai-tips-content"></div>
+    </section>
+
+  </main>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="app-footer">
+    <p>Built with 💡 intelligent scheduling logic &mdash; AI Study Planner &copy; 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
